@@ -1,0 +1,11 @@
+/BRCA/
+/LGG/
+/ROSMAP/
+/LUAD/
+/runs/
+**/seed_*/
+*.pt
+__pycache__/
+*.py[cod]
+.venv/
+.env

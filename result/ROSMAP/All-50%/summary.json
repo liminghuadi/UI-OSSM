@@ -1,0 +1,62 @@
+{
+  "arguments": {
+    "dataset": "ROSMAP",
+    "n_omics": 3,
+    "omics_names": [
+      "mRNA",
+      "DNAm",
+      "miRNA"
+    ],
+    "d_model": 64,
+    "context_layers": 1,
+    "refinement_layers": 1,
+    "d_state": 16,
+    "dropout": 0.5,
+    "cls_arch": "res_mlp",
+    "interpolation_mode": "full",
+    "reliability_temperature": 0.5,
+    "minimum_reliability": 0.02,
+    "reliability_grad": false,
+    "shared_ssm": false,
+    "disable_boundary_gate": false,
+    "missing_token_mode": "learnable",
+    "disable_refinement": false,
+    "classification_fusion": "gated_residual",
+    "scan_order": "observed_first",
+    "uncertainty_target": "preliminary",
+    "lambda_impute": 0.1,
+    "lambda_uncertainty": 0.05,
+    "lambda_permutation": 0.05,
+    "lambda_permutation_impute": 1.0,
+    "permutation_mode": "consistency",
+    "batch_size": 16,
+    "epochs": 100,
+    "lr": 0.001,
+    "lr_decay": "none",
+    "weight_decay": 0.0001,
+    "val_ratio": 0.15,
+    "selection_metric": "mixed_acc",
+    "test_protocol": "mixed_once",
+    "select_on_test": false,
+    "patience": 0,
+    "amp": false,
+    "seeds": [
+      42,
+      142,
+      242,
+      342,
+      442
+    ],
+    "mask_strategy": "probabilistic",
+    "mask_probabilities": [
+      0.5,
+      0.1,
+      0.1,
+      0.1,
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666668
+    ],
+    "use_dataset_availability": false
+  }
+}
