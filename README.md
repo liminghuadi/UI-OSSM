@@ -6,14 +6,6 @@ UI-OSSM uses reliability-guided state-space imputation to classify patients when
 
 The repository includes the fixed training and test splits in [BRCA](BRCA/), [LGG](LGG/), [ROSMAP](ROSMAP/), and [LUAD](LUAD/). Each directory contains the class labels (`labels_tr.csv` and `labels_te.csv`), numbered feature matrices (such as `1_tr.csv` and `1_te.csv`), and feature names. BRCA, LGG, and ROSMAP use file numbers 1–3. LUAD uses file numbers 1–2.
 
-| Dataset | Data source |
-| --- | --- |
-| BRCA, ROSMAP | Preprocessed splits from [MOGONET](https://github.com/txWang/MOGONET). BRCA file numbers follow the order documented below. See the [upstream license notice](MOGONET-LICENSE.txt). |
-| LGG | Preprocessed TCGA split distributed with the [CLCLSA benchmark](https://github.com/MIILab-MTU/CLCLSA/tree/main/LGG). |
-| LUAD | Fixed split reconstructed from public TCGA Pan-Cancer Atlas data via [UCSC Xena](https://xena.ucsc.edu/download-data/) and the [cBioPortal DataHub LUAD cohort](https://github.com/cBioPortal/datahub/tree/master/public/luad_tcga_pan_can_atlas_2018). |
-
-If you have archived checkpoints, place `model_best.pt`, `normalization.npz`, and `test_mixed_availability.npy` together in the corresponding seed directory under `result/`. With the included data splits, `run_results.sh` can train and test seeds whose checkpoints are missing.
-
 ### BRCA input order and archived labels
 
 Training and inference read the BRCA matrices in numerical order. Use the table below to interpret omics-specific results from archived checkpoints and the labels printed when evaluating those checkpoints.
@@ -28,7 +20,7 @@ The archived label `mRNA+DNAm` therefore refers to mRNA and miRNA expression, an
 
 ## Experiment configurations
 
-Each `result/<dataset>/All-<percentage>%/summary.json` contains the training configuration for five random seeds (42, 142, 242, 342, and 442). The percentage in `All-<percentage>%` is the target proportion of patients with all omics assays available. Each dataset has five settings (0%, 25%, 50%, 75%, and 100%).
+Each `result/<dataset>/All-<percentage>%/summary.json` contains the training configuration and archived results for five random seeds (42, 142, 242, 342, and 442). The percentage in `All-<percentage>%` is the target proportion of patients with all omics assays available. Each dataset has five settings (0%, 25%, 50%, 75%, and 100%).
 
 ## Runtime environment
 
