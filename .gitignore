@@ -1,3 +1,4 @@
+# Ignore additional local data files in the benchmark directories.
 /BRCA/
 /LGG/
 /ROSMAP/
